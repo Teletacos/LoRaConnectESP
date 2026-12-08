@@ -49,6 +49,17 @@ def update_contact(id, contact):
             file_handler.save_file(file_handler.CONTACTS_PATH, [item.to_dict() for item in contacts])
             break
 
+def delete_contact(contact_id):
+    contacts = get_all_contacts()
+    for i in range(len(contacts)):
+        if contacts[i].id == contact_id:
+            contacts.pop(i)
+            break
+    file_handler.save_file(
+        file_handler.CONTACTS_PATH,
+        [item.to_dict() for item in contacts]
+    )
+
 # Chats
 def get_all_chats():
     chats = []
@@ -65,7 +76,7 @@ def get_chat(id):
     path = file_handler.CHATS_PATH + "/" + str(id) + ".json"
     try:
         return Chat(file_handler.load_file(path))
-    except FileNotFoundError:
+    except OSError:
         return None
 
 def save_chat(chat):
@@ -74,23 +85,26 @@ def save_chat(chat):
     file_handler.save_file(path, chat.to_dict())
 
 def update_chat(id, chat):
-    """Overrides id, name and member_ids of existing chat. Deletes old file if id is changed. Does nothing if chat doesn't exist"""
     existing = get_chat(id)
     if not existing: return
     id_changed = id != chat.id
-    old_path = file_handler.CHATS_PATH + "/" + str(existing.id) + ".json"
+    old_path = file_handler.CHATS_PATH + "/" + str(id) + ".json"
 
     existing.id = chat.id
     existing.name = chat.name
     existing.member_ids = chat.member_ids
+  
     save_chat(existing)
 
     if id_changed:
         file_handler.delete_file(old_path)
-        
+
+def delete_chat(chat_id):
+    file_handler.delete_file(file_handler.CHATS_PATH +  "/" + str(chat_id) + ".json")
+
 # Message
 def add_message(message, chat_id):
-    """Ads new message to chat"""
+    """Adds new message to chat"""
     chat = get_chat(chat_id)
     chat.messages.append(message)
     save_chat(chat)

@@ -14,17 +14,23 @@ class Chat:
             self.name = name or "Chat"
             self.member_ids = member_ids
             self.messages = messages
-        
-        self._last_message = "Last message will be displayed here"
-        self._member_picture_names = []
 
-    def format_html(self, contacts):
-        """Updates class variables for html generation. If called, exclusivly use object for html"""
-        self._last_message = self.messages[-1].content if len(self.messages) > 0 else ""
-        self._member_picture_names.clear()
+    def to_html_dict(self, identity, contacts):
+        """Returns dict represetnation formatted for html generation."""
+        last_message = self.messages[-1].content if len(self.messages) > 0 else ""
+        member_picture_names = []
         for contact in contacts:
             if contact.id in self.member_ids:
-                self._member_picture_names.append(contact.picture_name)
+                member_picture_names.append(contact.picture_name)
+
+        return {
+                "id": self.id,
+                "name": self.name,
+                "member_ids": self.member_ids,
+                "last_message": last_message,
+                "member_picture_names": member_picture_names,
+                "messages": [message.to_html_dict(identity, contacts) for message in self.messages]
+        }
 
     def to_dict(self):
         return {

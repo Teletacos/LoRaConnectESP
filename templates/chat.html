@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/css/general.css">
+    <link rel="stylesheet" href="/static/css/chat.css">
+    <script src="/static/js/chat.js" defer></script>
+</head>
+
+<body>
+    <div class="header">
+        <a class="back-button animated" href="/">
+            <img class="icon" src="/static/images/icons/arrow-back.svg">
+        </a>
+        <img class="chat-picture" src="/static/images/icons/group.svg">
+        <div class="header-text">
+            <p class="chat-name" id="chat-name"></p>
+            <p class="last-online">sågs senast idag 14:25</p>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="message-container" id="messages"></div>
+
+        <form class="send-message" id="send-form" method="POST">
+            <input type="text" id="message-input" placeholder="Message" name="message" maxlength="99" autocomplete="off">
+            <button type="submit" class="animated">
+                <img src="/static/images/icons/arrow-up.svg">
+            </button>
+        </form>
+    </div>
+    
+</body>
+</html>
