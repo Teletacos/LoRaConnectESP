@@ -106,7 +106,6 @@ body {
     margin: 0.5rem;
     border-radius: 1rem;
     max-width: 70%;
-    word-break: break-word;
     font-size: var(--text-medium);
 }
 

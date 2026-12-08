@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/css/general.css">
+    <link rel="stylesheet" href="/static/css/chats.css">
+    <link rel="stylesheet" href="/static/css/footer.css">
+    <link rel="stylesheet" href="/static/css/search.css">
+    <script src="/static/js/chats.js" defer></script>
+    <script src="/static/js/chats_popup.js" defer></script>
+</head>
+
+<body>
+    <div class="header">
+        <p class="header-text">Chats</p>
+        <button type="button" class="header-add-button animated">
+            <img class="icon" src="/static/images/icons/add.svg">
+        </button>
+    </div>
+
+    <div class="search-container">
+        <span class="search-button"><img class="icon" src="/static/images/icons/search.svg"></span>
+        <input class="search-box" type="search" name="search" placeholder="Search">
+    </div>
+
+    <ul class="chat-list" id="chat-list"></ul>
+
+    <div class="footer">
+        <div class="footer-left" id="identity-box"></div>
+        <div class="footer-right">
+            <a href="/contacts" class="contacts-button animated">
+                <img src="/static/images/icons/group.svg" class="icon">
+            </a>
+            <a href="/chats" class="chats-button animated">
+                <img src="/static/images/icons/chats.svg" class="icon">
+            </a>
+        </div>
+    </div>
+
+    <div class="popup-wrapper">
+        <div class="popup">
+            <button type="button" class="popup-close animated">
+                <img class="icon" src="/static/images/icons/close.svg">
+            </button>
+            <form class="popup-content" action="/chats/add" method="POST">
+                <input class="popup-name" type="text" placeholder="name" name="name" required>
+                <input class="popup-id" type="text" placeholder="id" name="id">
+                <div class="contact-list" id="contact-list"></div>
+                <div class="popup-buttons">
+                    <button type="button" class="popup-delete-button">Delete</button>     
+                    <button type="submit" class="popup-submit-button animated">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

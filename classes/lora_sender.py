@@ -17,10 +17,6 @@ RFM95_INT = 27
 RF95_FREQ = 868.0
 RF95_POW = 5
 
-# Debug Paramaters
-RECV_LED_PIN = 16
-SEND_LED_PIN = 17
-
 class LoraSender():
     def __init__(self, sender_id):
         self.lora = LoRa(RFM95_SPIBUS, RFM95_INT, sender_id, RFM95_CS,

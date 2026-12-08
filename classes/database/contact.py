@@ -11,6 +11,9 @@ class Contact:
             self.name = name or "Contact"
             self.picture_name = picture_name or "default.png"
 
+    def to_html_dict(self):
+        return self.to_dict()
+
     def to_dict(self):
         return {
             "id": self.id,
